@@ -37,7 +37,7 @@ export const clients = [
   { name: "Gasunie", logo: "gasunie", h: 38 },
   { name: "TenneT", logo: "tennet", h: 26 },
   { name: "Politie", logo: "politie", h: 34 },
-  { name: "RDW", logo: "rdw", h: 38 },
+  { name: "RDW", logo: "rdw-v2", h: 36 },
   { name: "Alliander", logo: "alliander", h: 28 },
   { name: "Alfen", logo: "alfen", h: 30 },
   { name: "Rabobank", logo: "rabobank", h: 36 },
