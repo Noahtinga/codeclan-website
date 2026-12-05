@@ -1,0 +1,23 @@
+# Codeclan
+
+> Codeclan bouwt en beheert software en levert developers, testers en IT-specialisten (Java, .NET, front-end, Python, testautomatisering, IAM, cybersecurity). Alle specialisten zijn in vaste dienst. Kantoren in Den Bosch en Groningen. Opdrachtgevers in overheid, finance, energie en onderwijs.
+
+## Diensten
+- [Software bouwen en beheren](https://codeclan.nl/diensten/software-ontwikkeling)
+- [Team as a Service](https://codeclan.nl/diensten/team-as-a-service)
+- [Detachering](https://codeclan.nl/diensten/detachering)
+- [Consultancy](https://codeclan.nl/diensten/consultancy)
+
+## Werken bij Codeclan
+- [Vacatures](https://codeclan.nl/vacatures)
+- [Werkwijze](https://codeclan.nl/werkwijze)
+- [Team](https://codeclan.nl/team)
+
+## Clan Stories
+- [CV Wizard](https://codeclan.nl/clan-stories/cv-wizard): eigen AI-product dat consultants en opdrachten matcht
+- [Bug Squasher Arcade](https://codeclan.nl/clan-stories/bug-squasher): zelfgebouwde arcadekast met een code-review-game
+- [Zontrip Jávea](https://codeclan.nl/clan-stories/zontrip): teamtrip naar Spanje
+
+## Contact
+- [Contact](https://codeclan.nl/contact), info@codeclan.nl
+- Zusterbedrijf voor DevOps, analyse en architectuur: [LGITS](https://lgits.nl)

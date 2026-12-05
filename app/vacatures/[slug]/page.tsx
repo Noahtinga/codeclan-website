@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import VacatureDetail from "@/components/VacatureDetail";
+import { getVacature, vacatures, type Vacature } from "@/lib/vacatures";
+import { site, siteUrl } from "@/lib/site";
+
+export function generateStaticParams() {
+  return vacatures.map((v) => ({ slug: v.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const v = getVacature(slug);
+  if (!v) return {};
+  return { title: `${v.title} | Vacatures Codeclan`, description: v.short };
+}
+
+// Datum waarop de vacatures op de nieuwe site zijn gezet; bijwerken bij nieuwe vacatures
+const DATE_POSTED = "2026-12-01";
+
+/** JobPosting-gegevens, zodat Google de vacature in Google for Jobs kan tonen */
+function jobPosting(v: Vacature) {
+  const amounts = [...v.salary.matchAll(/(\d{1,2}\.\d{3})/g)].map((m) => Number(m[1].replace(".", "")));
+  const offices = v.location.startsWith("Groningen") ? site.offices.filter((o) => o.city === "Groningen") : site.offices;
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: v.title,
+    description: [v.intro, ...v.tasks.map((t) => `• ${t}`), ...v.requirements.map((r) => `• ${r}`)].join("\n"),
+    datePosted: DATE_POSTED,
+    employmentType: v.category === "Stage" ? "INTERN" : v.hours.includes("Part") ? ["FULL_TIME", "PART_TIME"] : "FULL_TIME",
+    hiringOrganization: { "@type": "Organization", name: site.name, sameAs: siteUrl, logo: `${siteUrl}/logos/codeclan-cirkel.png` },
+    jobLocation: offices.map((o) => ({
+      "@type": "Place",
+      address: { "@type": "PostalAddress", streetAddress: o.street, postalCode: o.zip, addressLocality: o.city, addressCountry: "NL" },
+    })),
+    url: `${siteUrl}/vacatures/${v.slug}`,
+    ...(amounts.length === 2 && {
+      baseSalary: {
+        "@type": "MonetaryAmount",
+        currency: "EUR",
+        value: { "@type": "QuantitativeValue", minValue: amounts[0], maxValue: amounts[1], unitText: "MONTH" },
+      },
+    }),
+  };
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const v = getVacature(slug);
+  if (!v) notFound();
+  return (
+    <>
+      <Navbar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPosting(v)) }} />
+      <main className="relative z-10">
+        <VacatureDetail v={v} />
+      </main>
+      <Footer />
+    </>
+  );
+}
