@@ -46,7 +46,7 @@ export const cases: Case[] = [
     ],
     stack: ["Java API", "Angular", "AI-matching", "Schaalbare database"],
     team: ["Coen", "Jessy", "Noah"],
-    logo: "/cases/cv-wizard.png",
+    logo: "/logos/cv-wizard.png",
     flow: ["vacature binnen", "AI leest eisen en wensen", "vergelijk met alle consultants", "matches met percentage", "70% of hoger: automatisch voorgesteld"],
   },
   {
