@@ -5,7 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import AmbientBackground from "@/components/AmbientBackground";
 import CursorGlow from "@/components/CursorGlow";
 import ChatWidget from "@/components/ChatWidget";
-import { site, siteUrl } from "@/lib/site";
+import { isLive, site, siteUrl } from "@/lib/site";
 
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono-jb", subsets: ["latin"] });
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
     description,
   },
   twitter: { card: "summary_large_image" },
+  // tot de lancering niet in Google
+  robots: isLive ? undefined : { index: false, follow: false },
 };
 
 // Gestructureerde gegevens voor zoekmachines en AI-assistenten

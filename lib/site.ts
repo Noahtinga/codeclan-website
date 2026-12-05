@@ -1,6 +1,12 @@
 /** Canoniek adres; in Vercel eventueel overschrijven met NEXT_PUBLIC_SITE_URL */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://codeclan.nl").replace(/\/$/, "");
 
+/**
+ * Pas op true zetten (NEXT_PUBLIC_SITE_LIVE=true in Vercel) als de site echt live gaat.
+ * Tot die tijd vragen we zoekmachines de site niet te indexeren.
+ */
+export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
+
 export const site = {
   name: "Codeclan",
   email: "info@codeclan.nl",
