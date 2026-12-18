@@ -45,6 +45,16 @@ body {
   overflow-x: hidden;
 }
 
+/* Niets mag de pagina zijwaarts laten schuiven */
+main {
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 ::selection {
   background: var(--orange);
   color: var(--ink);

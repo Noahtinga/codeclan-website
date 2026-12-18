@@ -4,7 +4,6 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import AmbientBackground from "@/components/AmbientBackground";
 import CursorGlow from "@/components/CursorGlow";
-import ChatWidget from "@/components/ChatWidget";
 import { isLive, site, siteUrl } from "@/lib/site";
 
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AmbientBackground />
         <CursorGlow />
         {children}
-        <ChatWidget />
       </body>
     </html>
   );

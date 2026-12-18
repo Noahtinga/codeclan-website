@@ -108,8 +108,14 @@ export default function ApplyForm({ vacature }: { vacature: string }) {
           </span>
         ) : (
           <span className="text-sm">
-            <span className="font-medium">Sleep je cv hierheen</span>
-            <span className="block text-muted">of klik om te kiezen (pdf of Word) *</span>
+            <span className="font-medium">
+              <span className="pointer-coarse:hidden">Sleep je cv hierheen</span>
+              <span className="hidden pointer-coarse:inline">Voeg je cv toe *</span>
+            </span>
+            <span className="block text-muted">
+              <span className="pointer-coarse:hidden">of klik om te kiezen (pdf of Word) *</span>
+              <span className="hidden pointer-coarse:inline">Pdf of Word</span>
+            </span>
           </span>
         )}
       </div>

@@ -19,7 +19,7 @@ export default function VacaturesPage() {
     <>
       <Navbar />
       <main className="relative z-10">
-        <section className="pt-36 pb-12 md:pt-44">
+        <section className="pt-28 pb-12 md:pt-44">
           <div className="container-page grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <Reveal>
@@ -27,7 +27,7 @@ export default function VacaturesPage() {
               </Reveal>
               <Reveal delay={0.05}>
                 <h1 className="mt-5 max-w-4xl text-[2.3rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
-                  Bouw mee. <span className="text-gradient">Groei mee.</span>
+                  Join the Codeclan, <span className="text-gradient inline-block">driven by passion.</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.1}>
@@ -41,7 +41,7 @@ export default function VacaturesPage() {
           </div>
         </section>
 
-        <section className="pb-24">
+        <section className="pb-16 lg:pb-24">
           <div className="container-page">
             <VacatureList />
           </div>
@@ -79,9 +79,9 @@ export default function VacaturesPage() {
 
         <Careers showButtons={false} />
 
-        <section id="open-sollicitatie" className="py-24 md:py-32">
+        <section id="open-sollicitatie" className="py-14 md:py-20 lg:py-32">
           <div className="container-page">
-            <div className="spotlight grid gap-10 rounded-[2.5rem] p-8 md:p-14 lg:grid-cols-2">
+            <div className="spotlight grid gap-10 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-14 lg:grid-cols-2">
               <div>
                 <p className="eyebrow">{"// Open sollicitatie"}</p>
                 <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">

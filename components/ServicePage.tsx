@@ -7,9 +7,14 @@ import { Code2, Users, UserCheck, Compass, ArrowRight, ArrowUpRight, Check, Plus
 import { services, type Service } from "@/lib/services";
 import { Magnetic, Reveal, SectionHead, SpotlightCard } from "./ui";
 
-import { ArcadeStory, PhotoBand, servicePhotos } from "./Photos";
+import { CaseHighlight } from "./Cases";
+import { getCase } from "@/lib/cases";
+import { PhotoBand, servicePhotos } from "./Photos";
 
 export const icons = { code: Code2, users: Users, user: UserCheck, compass: Compass };
+
+const cvWizard = getCase("cv-wizard");
+const bugSquasher = getCase("bug-squasher");
 
 export default function ServicePage({ s }: { s: Service }) {
   const Icon = icons[s.icon];
@@ -20,7 +25,7 @@ export default function ServicePage({ s }: { s: Service }) {
       <Hero s={s} Icon={Icon} />
 
       {/* Herken je dit? */}
-      <section className="relative py-24 md:py-32">
+      <section className="relative py-14 md:py-20 lg:py-32">
         <div className="container-page">
           <SectionHead eyebrow="// Herken je dit?" title="Dit horen we vaak." />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -37,7 +42,7 @@ export default function ServicePage({ s }: { s: Service }) {
       </section>
 
       {/* Wat je krijgt */}
-      <section className="relative py-24 md:py-32">
+      <section className="relative py-14 md:py-20 lg:py-32">
         <div className="container-page">
           <SectionHead eyebrow="// Wat je krijgt" title={<>Zo helpen wij je <span className="text-gradient">verder.</span></>} />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -58,13 +63,23 @@ export default function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      {s.slug === "software-ontwikkeling" && <ArcadeStory />}
+      {cvWizard && s.slug === "software-ontwikkeling" && (
+        <CaseHighlight c={cvWizard} link="Lees hoe de CV Wizard werkt" />
+      )}
+      {bugSquasher && s.slug === "team-as-a-service" && (
+        <CaseHighlight
+          c={bugSquasher}
+          link="Lees hoe de kast is gebouwd"
+          note="Lukt het samen aan de zaagbank, dan komt het met jouw software ook wel goed. 😉"
+          showTeam
+        />
+      )}
       {servicePhotos[s.slug] && <PhotoBand {...servicePhotos[s.slug]} />}
 
       <Steps steps={s.steps} />
 
       {/* Past dit bij jou + rollen */}
-      <section className="relative py-24 md:py-32">
+      <section className="relative py-14 md:py-20 lg:py-32">
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHead eyebrow="// Past dit bij jou?" title="Dit is voor jou als…" />
@@ -97,7 +112,7 @@ export default function ServicePage({ s }: { s: Service }) {
       <Faq faq={s.faq} />
 
       {/* Andere diensten */}
-      <section className="relative py-24 md:py-32">
+      <section className="relative py-14 md:py-20 lg:py-32">
         <div className="container-page">
           <SectionHead eyebrow="// Andere diensten" title="Of past iets anders beter?" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -143,9 +158,9 @@ function Hero({ s, Icon }: { s: Service; Icon: typeof Code2 }) {
             className="flex items-center gap-1.5 font-mono text-xs text-muted"
             aria-label="Kruimelpad"
           >
-            <Link href="/" className="hover:text-text">home</Link>
+            <Link href="/" className="-my-2 py-2 hover:text-text">home</Link>
             <ChevronRight size={12} />
-            <Link href="/#diensten" className="hover:text-text">diensten</Link>
+            <Link href="/#diensten" className="-my-2 py-2 hover:text-text">diensten</Link>
             <ChevronRight size={12} />
             <span className="text-orange">{s.slug}</span>
           </motion.nav>
@@ -234,7 +249,7 @@ function Steps({ steps }: { steps: Service["steps"] }) {
   const w = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="werkwijze" className="relative py-24 md:py-32">
+    <section id="werkwijze" className="relative py-14 md:py-20 lg:py-32">
       <div className="container-page">
         <SectionHead eyebrow="// Zo werkt het" title="In vier stappen." />
         <div ref={ref} className="relative mt-14">
@@ -262,7 +277,7 @@ function Steps({ steps }: { steps: Service["steps"] }) {
 function Faq({ faq }: { faq: Service["faq"] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative py-14 md:py-20 lg:py-32">
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.5fr]">
         <SectionHead eyebrow="// Veelgestelde vragen" title="Goed om te weten." />
         <div className="divide-y divide-line border-y border-line">

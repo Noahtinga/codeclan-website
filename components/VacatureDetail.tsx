@@ -44,12 +44,12 @@ export default function VacatureDetail({ v }: { v: Vacature }) {
 
   return (
     <>
-      <section ref={ref} className="relative pt-36 pb-16 md:pt-44">
+      <section ref={ref} className="relative pt-28 pb-16 md:pt-44">
         <motion.div style={{ y, opacity }} className="container-page">
           <nav className="flex items-center gap-1.5 font-mono text-xs text-muted" aria-label="Kruimelpad">
-            <Link href="/" className="hover:text-text">home</Link>
+            <Link href="/" className="-my-2 py-2 hover:text-text">home</Link>
             <ChevronRight size={12} />
-            <Link href="/vacatures" className="hover:text-text">vacatures</Link>
+            <Link href="/vacatures" className="-my-2 py-2 hover:text-text">vacatures</Link>
             <ChevronRight size={12} />
             <span className="text-orange">{v.slug}</span>
           </nav>
@@ -87,7 +87,7 @@ export default function VacatureDetail({ v }: { v: Vacature }) {
         </motion.div>
       </section>
 
-      <section className="pb-24">
+      <section className="pb-16 lg:pb-24">
         <div className="container-page grid gap-12 lg:grid-cols-[1.6fr_1fr]">
           <div className="space-y-12">
             <Reveal>
@@ -126,7 +126,7 @@ export default function VacatureDetail({ v }: { v: Vacature }) {
       </section>
 
       {/* Procedure */}
-      <section className="py-20">
+      <section className="py-12 lg:py-20">
         <div className="container-page">
           <Reveal>
             <p className="eyebrow">{"// Zo gaat het"}</p>
@@ -152,9 +152,9 @@ export default function VacatureDetail({ v }: { v: Vacature }) {
       </section>
 
       {/* Sollicitatieformulier */}
-      <section id="solliciteer" className="py-20">
+      <section id="solliciteer" className="py-12 lg:py-20">
         <div className="container-page">
-          <div className="spotlight grid gap-10 rounded-[2.5rem] p-8 md:p-14 lg:grid-cols-2">
+          <div className="spotlight grid gap-10 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-14 lg:grid-cols-2">
             <div>
               <p className="eyebrow">{"// Solliciteer"}</p>
               <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
@@ -177,7 +177,7 @@ export default function VacatureDetail({ v }: { v: Vacature }) {
       </section>
 
       {others.length > 0 && (
-        <section className="py-20">
+        <section className="py-12 lg:py-20">
           <div className="container-page">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="text-3xl font-semibold tracking-tight">Andere vacatures</h2>

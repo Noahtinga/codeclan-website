@@ -18,7 +18,7 @@ export default function Process() {
   const h = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section className="relative py-28 md:py-36">
+    <section className="relative py-16 md:py-24 lg:py-36">
       <div className="container-page grid gap-16 lg:grid-cols-[1fr_1.2fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHead

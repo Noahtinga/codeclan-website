@@ -16,7 +16,7 @@
 ## Clan Stories
 - [CV Wizard](https://codeclan.nl/clan-stories/cv-wizard): eigen AI-product dat consultants en opdrachten matcht
 - [Bug Squasher Arcade](https://codeclan.nl/clan-stories/bug-squasher): zelfgebouwde arcadekast met een code-review-game
-- [Zontrip Jávea](https://codeclan.nl/clan-stories/zontrip): teamtrip naar Spanje
+- [Zontrip Jávea](https://codeclan.nl/clan-stories/zontrip): Clantrip naar Spanje
 
 ## Contact
 - [Contact](https://codeclan.nl/contact), info@codeclan.nl

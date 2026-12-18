@@ -31,11 +31,11 @@ export default function CaseDetail({ c }: { c: Case }) {
               className="flex items-center gap-1.5 font-mono text-xs text-muted"
               aria-label="Kruimelpad"
             >
-              <Link href="/" className="hover:text-text">
+              <Link href="/" className="-my-2 py-2 hover:text-text">
                 home
               </Link>
               <ChevronRight size={12} />
-              <Link href="/#clan-stories" className="hover:text-text">
+              <Link href="/#clan-stories" className="-my-2 py-2 hover:text-text">
                 clan stories
               </Link>
               <ChevronRight size={12} />
@@ -102,7 +102,7 @@ export default function CaseDetail({ c }: { c: Case }) {
       </section>
 
       {/* Het verhaal */}
-      <section className="relative py-20 md:py-28">
+      <section className="relative py-14 md:py-20 lg:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
           <div className="space-y-10">
             {c.sections.map((s, i) => (
@@ -171,7 +171,7 @@ export default function CaseDetail({ c }: { c: Case }) {
 
       {/* Gebouwd door */}
       {c.team.length > 0 && (
-        <section className="relative py-20 md:py-28">
+        <section className="relative py-14 md:py-20 lg:py-28">
           <div className="container-page">
             <SectionHead
               eyebrow="// Gebouwd door Codeclan"
@@ -245,14 +245,14 @@ export default function CaseDetail({ c }: { c: Case }) {
       )}
 
       {/* Meer Clan Stories */}
-      <section className="relative pb-24">
+      <section className="relative pb-16 lg:pb-24">
         <div className="container-page flex flex-wrap items-center justify-between gap-4 border-t border-line pt-10">
           <Link href="/#clan-stories" className="btn-ghost">
             <ArrowLeft size={16} /> Alle Clan Stories
           </Link>
           <Link
             href={`/clan-stories/${next.slug}`}
-            className="group flex items-center gap-2 text-lg font-semibold"
+            className="group flex items-center gap-2 py-2 text-lg font-semibold"
           >
             Volgende: {next.name}
             <ArrowUpRight

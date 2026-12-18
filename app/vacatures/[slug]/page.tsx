@@ -23,7 +23,9 @@ const DATE_POSTED = "2026-12-01";
 /** JobPosting-gegevens, zodat Google de vacature in Google for Jobs kan tonen */
 function jobPosting(v: Vacature) {
   const amounts = [...v.salary.matchAll(/(\d{1,2}\.\d{3})/g)].map((m) => Number(m[1].replace(".", "")));
-  const offices = v.location.startsWith("Groningen") ? site.offices.filter((o) => o.city === "Groningen") : site.offices;
+  // Noemt de vacature een kantoorstad, dan alleen dat kantoor; anders beide
+  const named = site.offices.filter((o) => v.location.startsWith(o.city));
+  const offices = named.length ? named : site.offices;
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",

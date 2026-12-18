@@ -95,7 +95,7 @@ export default function VacatureList() {
                       </span>
                     </div>
                   </div>
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-line text-orange transition-all duration-300 group-hover:border-orange group-hover:bg-orange group-hover:text-ink">
+                  <span className="absolute bottom-5 right-5 grid h-11 w-11 place-items-center rounded-full border border-line text-orange transition-all duration-300 group-hover:border-orange group-hover:bg-orange md:static md:h-12 md:w-12 group-hover:text-ink">
                     <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:rotate-45" />
                   </span>
                 </SpotlightCard>

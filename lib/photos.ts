@@ -16,7 +16,7 @@ export const photos = {
   ffRennen: p("ff-rennen", 1280, 1706, "FF rennen. Mijn agents doen de rest.", "Achterkant van de Codeclan-hardloopshirts met de tekst 'FF rennen. Mijn agents doen de rest.'"),
   lunch: p("clanweek-lunch", 1599, 1066, "Samen aan tafel", "De clan lacht naar de camera aan een lange tafel op een zonnig terras"),
   diner: p("teamdiner", 2000, 1500, "Teamdiner", "Collega's van Codeclan aan een lange tafel tijdens een teamdiner"),
-  villa: p("clanweek-villa", 1600, 1200, "Clanweek", "Collega's bij een zwembad tijdens een teamweek in de zon"),
+  villa: p("clanweek-villa", 1600, 1200, "Clantrip", "Collega's bij een zwembad tijdens de Clantrip in de zon"),
   pizza: p("clanweek-pizza", 1200, 1600, "Pizza-avond", "De clan eet pizza aan een lange tafel"),
   klimmen: p("clanweek-klimmen", 1200, 1600, "Klimmen in de bergen", "Vier collega's met klimhelmen maken een selfie op een bergwand"),
   selfie: p("clanweek-selfie", 1600, 899, "Even bijpraten", "Drie collega's maken een selfie op een terras"),

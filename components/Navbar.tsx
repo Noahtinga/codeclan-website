@@ -54,7 +54,7 @@ export default function Navbar() {
         }`}
       >
         <Logo />
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center whitespace-nowrap lg:flex xl:gap-1">
           {nav.map((item) =>
             item.label === "Diensten" ? (
               <div
@@ -65,7 +65,7 @@ export default function Navbar() {
               >
                 <a
                   href={item.href}
-                  className="group relative flex items-center gap-1 rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-text"
+                  className="group relative flex items-center gap-1 rounded-full px-3 py-2 text-sm text-muted xl:px-4 transition-colors hover:text-text"
                   aria-expanded={menu}
                 >
                   {item.label}
@@ -78,7 +78,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute left-1/2 top-full w-[520px] -translate-x-1/2 pt-3"
+                      className="absolute left-1/2 top-full w-[520px] -translate-x-1/2 whitespace-normal pt-3"
                     >
                       <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-deep/95 p-2 shadow-2xl shadow-black/40 backdrop-blur-xl">
                         {services.map((s) => {
@@ -109,21 +109,21 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-text"
+                className="group relative rounded-full px-3 py-2 text-sm text-muted xl:px-4 transition-colors hover:text-text"
               >
                 {item.label}
-                <span className="absolute inset-x-4 -bottom-0 h-px origin-left scale-x-0 bg-orange transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="absolute inset-x-3 -bottom-0 xl:inset-x-4 h-px origin-left scale-x-0 bg-orange transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             )
           )}
         </nav>
-        <div className="hidden md:block">
+        <div className="hidden whitespace-nowrap lg:block">
           <Link href="/contact" className="btn-primary !py-2.5 !text-sm">
             Plan een gesprek <ArrowUpRight size={16} />
           </Link>
         </div>
         <button
-          className="rounded-full p-2 md:hidden"
+          className="rounded-full p-2 lg:hidden"
           aria-label={open ? "Menu sluiten" : "Menu openen"}
           onClick={() => setOpen((o) => !o)}
         >
@@ -137,7 +137,8 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="container-page mt-2 rounded-2xl border border-line bg-deep/95 py-4 backdrop-blur-xl md:hidden"
+            data-lenis-prevent
+            className="container-page mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-line bg-deep/95 py-4 backdrop-blur-xl lg:hidden"
           >
             {nav.map((item) => (
               <a

@@ -43,7 +43,7 @@ export const clients = [
   { name: "Rabobank", logo: "rabobank", h: 36 },
   { name: "NS", logo: "ns", h: 34 },
   { name: "UWV", logo: "uwv", h: 44 },
-  { name: "TKP", logo: "tkp", h: 26 },
+  { name: "TKP", logo: "tkp-v2", h: 26 },
   { name: "Ministerie van Buitenlandse Zaken", logo: "buitenlandse-zaken", h: 54 },
   { name: "Dictu", logo: "dictu", h: 54 },
   { name: "AMCS", logo: "amc", h: 30 },

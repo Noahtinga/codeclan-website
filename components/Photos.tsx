@@ -89,7 +89,7 @@ export function ClanLife() {
   const ys = [y0, y1, y2];
 
   return (
-    <section id="de-clan" ref={ref} className="relative overflow-hidden py-24 md:py-32">
+    <section id="de-clan" ref={ref} className="relative overflow-hidden py-14 md:py-20 lg:py-32">
       <div className="container-page">
         <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr]">
           <div>
@@ -98,16 +98,16 @@ export function ClanLife() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
-                Meer dan collega&apos;s.
+                Goed in code.
                 <br />
-                <span className="text-gradient">Een clan.</span>
+                <span className="text-gradient">Matig in stilzitten.</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.1}>
             <p className="text-lg leading-relaxed text-muted">
-              Achter elke opdracht zitten mensen die elkaar kennen. We leren samen op Clandays, gaan samen weg tijdens de
-              Clanweek en staan samen aan de start. Dat merk je in het werk.
+              Wie elkaar kent, werkt beter samen. Daarom investeren we in Clandays, conferenties en een jaarlijkse
+              Clantrip.
             </p>
           </Reveal>
         </div>
@@ -199,7 +199,7 @@ export function PhotoMarquee({ items }: { items: Photo[] }) {
 export function LearningPhotos() {
   const items = [photos.kennissessie, photos.conferentie, photos.aigrunn, photos.techorama];
   return (
-    <section className="relative pb-24 md:pb-32">
+    <section className="relative pb-14 md:pb-20 lg:pb-32">
       <div className="container-page">
         <div className="grid items-end gap-6 md:grid-cols-2">
           <Reveal>
@@ -228,46 +228,6 @@ export function LearningPhotos() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Software bouwen: het verhaal van de arcadekast                      */
-/* ------------------------------------------------------------------ */
-
-export function ArcadeStory() {
-  const steps = [photos.arcadeBouw, photos.arcadeKast, photos.arcadeSpel];
-  return (
-    <section className="relative py-24 md:py-32">
-      <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center">
-          <div>
-            <Reveal>
-              <p className="eyebrow">{"// Zelf gebouwd"}</p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
-                Van zaagbank <span className="text-gradient">tot spelcomputer.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-5 text-lg leading-relaxed text-muted">
-                Voor onze beursstand bouwde de clan een eigen arcadekast: van het houten frame tot het spel erin. In
-                &ldquo;Bug or LGTM?&rdquo; zie je een stuk code en kies je zo snel mogelijk: zit er een bug in of is het
-                goed? Bouwen doen we dus graag, en we maken het af.
-              </p>
-            </Reveal>
-          </div>
-          <div className="grid grid-cols-3 gap-3 md:gap-5">
-            {steps.map((ph, i) => (
-              <Reveal key={ph.src} delay={i * 0.08} className={i === 1 ? "mt-8" : i === 2 ? "mt-16" : ""}>
-                <PhotoCard photo={ph} className="aspect-[9/16]" sizes="(min-width: 1024px) 18vw, 33vw" />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Dienstpagina's: brede foto met boodschap                             */
 /* ------------------------------------------------------------------ */
 
@@ -276,16 +236,16 @@ export function PhotoBand({ photo, eyebrow, title, text, position }: { photo: Ph
     <section className="relative py-12 md:py-20">
       <div className="container-page">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-line">
+          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-deep/40 lg:rounded-[2.5rem]">
             <PhotoCard
               photo={photo}
               parallax
               position={position}
-              className="aspect-[4/5] rounded-none border-0 sm:aspect-[16/9] lg:aspect-[21/9]"
+              className="aspect-[4/3] rounded-none border-0 sm:aspect-[16/9] lg:aspect-[21/9]"
               sizes="100vw"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent md:bg-gradient-to-r md:from-ink/90 md:via-ink/40" />
-            <div className="absolute inset-x-0 bottom-0 p-7 md:inset-y-0 md:right-auto md:flex md:max-w-lg md:flex-col md:justify-end md:p-12">
+            <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/90 via-ink/40 to-transparent lg:block" />
+            <div className="p-6 md:p-8 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:max-w-lg lg:flex-col lg:justify-end lg:p-12">
               <p className="eyebrow">{eyebrow}</p>
               <h2 className="mt-3 text-2xl font-semibold leading-[1.15] tracking-tight md:text-4xl">{title}</h2>
               <p className="mt-3 text-text/80 md:text-lg">{text}</p>

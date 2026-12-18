@@ -12,9 +12,9 @@ export default function Contact({ defaultSubject = subjects[0] }: { defaultSubje
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="contact" className="relative py-28 md:py-36">
+    <section id="contact" className="relative py-16 md:py-24 lg:py-36">
       <div className="container-page">
-        <div className="spotlight overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div className="spotlight overflow-hidden rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-14">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
               <Reveal>
@@ -27,11 +27,11 @@ export default function Contact({ defaultSubject = subjects[0] }: { defaultSubje
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-5 max-w-md text-lg text-muted">
-                  Vertel kort waar je mee bezig bent. We reageren binnen één werkdag.
+                  Een project, een vraag of zin in koffie? Laat het weten, dan hoor je binnen één werkdag van ons.
                 </p>
               </Reveal>
               <div className="mt-10 space-y-5 text-sm">
-                <a href={`mailto:${site.email}`} className="group flex items-center gap-2 text-lg">
+                <a href={`mailto:${site.email}`} className="group -mt-2 mb-3 flex items-center gap-2 py-2 text-lg">
                   {site.email}
                   <ArrowUpRight size={18} className="text-orange transition-transform group-hover:rotate-45" />
                 </a>

@@ -20,7 +20,7 @@ const principles = [
   {
     icon: GraduationCap,
     title: "Altijd blijven leren",
-    text: "Elke twee weken een Clanday, de jaarlijkse Clanweek, certificeringen en conferenties.",
+    text: "Elke twee weken een Clanday, de jaarlijkse Clantrip, certificeringen en conferenties.",
   },
   {
     icon: ShieldCheck,
@@ -44,7 +44,7 @@ export function WerkwijzeHero() {
   const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
 
   return (
-    <section ref={ref} className="relative pt-36 pb-20 md:pt-44">
+    <section ref={ref} className="relative pt-28 pb-20 md:pt-44">
       <motion.div style={{ y, opacity }} className="container-page">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow">
           {"// Werkwijze"}
@@ -64,7 +64,7 @@ export function WerkwijzeHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            Persoonlijk, snel en met vakmanschap.
+            Korte lijnen en duidelijke afspraken.
           </motion.span>
         </h1>
         <motion.p
@@ -73,8 +73,8 @@ export function WerkwijzeHero() {
           transition={{ delay: 0.4 }}
           className="mt-7 max-w-2xl text-lg leading-relaxed text-muted"
         >
-          Of je nu één specialist zoekt of een complete applicatie laat bouwen: je werkt met dezelfde mensen, dezelfde
-          standaard en dezelfde korte lijnen. Zo pakken we het aan.
+          Of het nu om één specialist gaat of een complete applicatie: je weet wie je kunt bellen en wat je kunt
+          verwachten.
         </motion.p>
       </motion.div>
     </section>
@@ -83,7 +83,7 @@ export function WerkwijzeHero() {
 
 export function Principles() {
   return (
-    <section className="relative pb-24 md:pb-32">
+    <section className="relative pb-14 md:pb-20 lg:pb-32">
       <div className="container-page">
         <SectionHead eyebrow="// Waar we voor staan" title="Vier dingen die altijd gelden." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -106,9 +106,9 @@ export function Principles() {
 
 export function Expectations() {
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative py-14 md:py-20 lg:py-32">
       <div className="container-page">
-        <div className="spotlight grid gap-10 rounded-[2.5rem] p-8 md:p-14 lg:grid-cols-[1fr_1.2fr]">
+        <div className="spotlight grid gap-10 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-14 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <p className="eyebrow">{"// Wat je van ons kunt verwachten"}</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">

@@ -4,7 +4,7 @@ export default function Clients() {
   const row = [...clients, ...clients];
   return (
     <section className="relative border-y border-line bg-deep/30 py-10 backdrop-blur-sm">
-      <p className="container-page mb-8 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+      <p className="container-page mb-8 text-base font-medium text-muted">
         Onze specialisten werken o.a. bij
       </p>
       <div className="marquee-pause relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">

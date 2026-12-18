@@ -4,20 +4,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cases, type Case } from "@/lib/cases";
+import { PhotoCard } from "./Photos";
 import { Reveal, SectionHead, SpotlightCard } from "./ui";
 
 export default function Cases() {
   return (
-    <section id="clan-stories" className="relative py-28 md:py-36">
+    <section id="clan-stories" className="relative py-16 md:py-24 lg:py-36">
       <div className="container-page">
         <SectionHead
           eyebrow="// Clan Stories"
           title={
             <>
-              Gemaakt en <span className="text-gradient">meegemaakt.</span>
+              Eigen projecten, <span className="text-gradient">eigen verhalen.</span>
             </>
           }
-          intro="Van een AI-product dat consultants en opdrachten matcht tot een zelfgebouwde arcadekast en een weekend in de zon."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -88,5 +88,60 @@ function CaseCard({ c }: { c: Case }) {
         </div>
       </SpotlightCard>
     </Link>
+  );
+}
+
+/** Eén verhaal uitgelicht op een dienstpagina; teksten komen uit lib/cases.ts */
+export function CaseHighlight({
+  c,
+  link,
+  note,
+  showTeam = false,
+}: {
+  c: Case;
+  link: string;
+  note?: string;
+  showTeam?: boolean;
+}) {
+  // Zonder logo: de laatste drie foto's naast elkaar, trapsgewijs
+  const trio = c.logo ? [] : (c.photos ?? []).slice(-3);
+  return (
+    <section className="relative py-14 md:py-20 lg:py-32">
+      <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div>
+          <SectionHead eyebrow={`// ${c.name}`} title={c.tagline} intro={c.intro} />
+          <Reveal delay={0.15}>
+            {showTeam && c.team.length > 1 && (
+              <p className="mt-5 text-text/85">
+                Gebouwd door {c.team.slice(0, -1).join(", ")} en {c.team.at(-1)}.
+              </p>
+            )}
+            {note && <p className="mt-5 text-lg font-medium">{note}</p>}
+            <Link
+              href={`/clan-stories/${c.slug}`}
+              className="group mt-5 -mb-2 inline-flex items-center gap-1.5 py-2 font-medium text-orange"
+            >
+              {link}
+              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:rotate-45" />
+            </Link>
+          </Reveal>
+        </div>
+        {trio.length === 3 ? (
+          <div className="grid grid-cols-3 gap-3 md:gap-5">
+            {trio.map((ph, i) => (
+              <Reveal key={ph.src} delay={i * 0.08} className={["", "mt-8", "mt-16"][i]}>
+                <PhotoCard photo={ph} className="aspect-[9/16]" sizes="(min-width: 1024px) 16vw, 33vw" />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <Reveal delay={0.1}>
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-line">
+              <CaseVisual c={c} sizes="(min-width: 1024px) 45vw, 90vw" />
+            </div>
+          </Reveal>
+        )}
+      </div>
+    </section>
   );
 }

@@ -82,7 +82,7 @@ export const cases: Case[] = [
   {
     slug: "zontrip",
     name: "Zontrip Jávea",
-    label: "Clanleven · Teamtrip",
+    label: "Teambuilding · Clantrip",
     tagline: "Een weekend zon, actie en goede vibes.",
     intro:
       "Met de hele clan richting de zon. Na een lange reisdag kwamen we aan bij onze villa in Jávea, en vanaf dat moment begon het genieten.",

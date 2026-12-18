@@ -68,7 +68,7 @@ export default function ChallengeGate({ slug, children }: { slug: string; childr
             type="button"
             onClick={another}
             aria-label="Andere vraag"
-            className="flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-orange"
+            className="-m-2.5 flex items-center gap-1.5 p-2.5 font-mono text-xs text-muted transition-colors hover:text-orange"
           >
             <RefreshCw size={13} /> <span className="hidden sm:inline">andere vraag</span>
           </button>
@@ -82,7 +82,7 @@ export default function ChallengeGate({ slug, children }: { slug: string; childr
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.3 }}
-          className="p-6 md:p-7"
+          className="p-4 sm:p-6 md:p-7"
         >
           <p className="font-mono text-xs uppercase tracking-widest text-orange">
             {t.label} · {c.title}
@@ -90,7 +90,7 @@ export default function ChallengeGate({ slug, children }: { slug: string; childr
           <p className="mt-3 text-lg font-medium leading-snug">{c.question}</p>
 
           {c.code && (
-            <pre className="mt-4 overflow-x-auto whitespace-pre-wrap break-words rounded-2xl border border-line bg-deep/80 p-4 font-mono text-[12px] md:whitespace-pre md:text-[13px] leading-relaxed text-teal/90">
+            <pre className="mt-4 overflow-x-auto whitespace-pre rounded-2xl border border-line bg-deep/80 p-4 font-mono text-[11px] md:text-[13px] leading-relaxed text-teal/90">
               <code>{c.code}</code>
             </pre>
           )}
@@ -163,7 +163,7 @@ export default function ChallengeGate({ slug, children }: { slug: string; childr
           <button
             type="button"
             onClick={() => setUnlocked(true)}
-            className="text-xs text-muted underline decoration-line underline-offset-4 transition-colors hover:text-text hover:decoration-orange"
+            className="-my-2.5 py-2.5 text-xs text-muted underline decoration-line underline-offset-4 transition-colors hover:text-text hover:decoration-orange"
           >
             Geen tijd? Liever direct solliciteren
           </button>

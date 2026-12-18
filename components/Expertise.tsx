@@ -32,7 +32,7 @@ const stats = [
 
 export default function Expertise() {
   return (
-    <section className="relative py-28 md:py-36">
+    <section className="relative py-16 md:py-24 lg:py-36">
       <div className="container-page">
         <SectionHead
           eyebrow="// Expertise"

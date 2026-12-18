@@ -29,7 +29,7 @@ const vastAanbod = [
   "Maandelijks mobiliteitsbudget en thuiswerkvergoeding",
   "Telefoonbudget van € 35 netto per maand",
   "Hybride werken, opdrachten door heel Nederland",
-  "Teamactiviteiten, borrels en de jaarlijkse Clanweek",
+  "Teamactiviteiten, borrels en de jaarlijkse Clantrip",
 ];
 
 export const vacatures: Vacature[] = [
@@ -41,7 +41,7 @@ export const vacatures: Vacature[] = [
     level: "Medior / Senior",
     location: "Hybride, heel Nederland",
     hours: "Full-time / Part-time",
-    salary: "€ 4.000 – € 7.500 bruto p/m",
+    salary: "€ 3.500 – € 7.000 bruto p/m",
     intro:
       "Bouw je graag mooie dingen, ben je nieuwsgierig naar nieuwe technologie en werk je graag samen? Bij Codeclan werk je met Java, .NET, Front-end of Python aan uitdagende opdrachten.",
     tasksIntro: "Afhankelijk van je specialisatie werk je aan:",
@@ -75,7 +75,7 @@ export const vacatures: Vacature[] = [
     level: "Medior / Senior",
     location: "Hybride, heel Nederland",
     hours: "Full-time / Part-time",
-    salary: "€ 4.000 – € 7.000 bruto p/m",
+    salary: "€ 3.500 – € 7.000 bruto p/m",
     intro:
       "Ben je een kritische tester die software beter wil maken? Of je nu functioneel test, gespecialiseerd bent in testautomatisering of ervaring hebt met ketentesten: bij Codeclan krijg je ruimte om te groeien in een clan waar je geen nummer bent.",
     tasksIntro: "Afhankelijk van je specialisatie werk je aan:",
@@ -109,7 +109,7 @@ export const vacatures: Vacature[] = [
     level: "Medior / Senior",
     location: "Hybride, heel Nederland",
     hours: "Full-time / Part-time",
-    salary: "€ 4.000 – € 7.500 bruto p/m",
+    salary: "€ 3.500 – € 7.000 bruto p/m",
     intro:
       "Codeclan helpt organisaties bij de overheid, in de energiesector, het onderwijs en het bedrijfsleven om digitale identiteiten en toegangsrechten veilig en efficiënt in te richten. Daarvoor zoeken we een IAM Engineer met passie voor techniek, cybersecurity en automatisering.",
     tasksIntro: "Afhankelijk van je specialisatie werk je aan:",
@@ -143,7 +143,7 @@ export const vacatures: Vacature[] = [
     level: "Medior / Senior",
     location: "Hybride, heel Nederland",
     hours: "Full-time / Part-time",
-    salary: "€ 4.000 – € 7.500 bruto p/m",
+    salary: "€ 3.500 – € 7.000 bruto p/m",
     intro:
       "Organisaties bij de overheid, in de energiesector, het onderwijs en het bedrijfsleven willen hun digitale omgeving veilig en toekomstbestendig houden. We zoeken een cybersecurityprofessional die nieuwsgierig is, analytisch denkt en technische uitdagingen aangaat.",
     tasksIntro: "Afhankelijk van je specialisatie werk je aan:",
@@ -177,7 +177,7 @@ export const vacatures: Vacature[] = [
     short: "Leer het recruitmentvak bij Codeclan en LGITS.",
     category: "Stage",
     level: "Hbo/wo-student, jaar 3 of 4",
-    location: "Groningen, hybride",
+    location: "Den Bosch, hybride",
     hours: "32 uur per week",
     salary: "Stagevergoeding",
     intro:
@@ -211,7 +211,7 @@ export const vacatures: Vacature[] = [
     short: "Maak Codeclan en LGITS zichtbaar met creatieve content en campagnes.",
     category: "Stage",
     level: "Student, jaar 3 of 4",
-    location: "Groningen, hybride",
+    location: "Den Bosch, hybride",
     hours: "32 – 40 uur per week",
     salary: "Stagevergoeding",
     intro:

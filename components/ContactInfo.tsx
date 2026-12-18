@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import {
   Mail,
-  MessageCircle,
   Briefcase,
   MapPin,
   Clock,
@@ -13,16 +12,12 @@ import {
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal, SpotlightCard } from "./ui";
-import JessyRobot from "./JessyRobot";
 import { PhotoCard } from "./Photos";
 import { photos } from "@/lib/photos";
 
-/** Opent de chat met Jessy (ChatWidget luistert naar dit event) */
-export const openJessy = () => window.dispatchEvent(new Event("jessy:open"));
-
 export function ContactHero() {
   return (
-    <section className="relative pt-36 pb-14 md:pt-44">
+    <section className="relative pt-28 pb-14 md:pt-44">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <motion.p
@@ -87,7 +82,7 @@ export function ContactOptions() {
   const card = "group flex h-full flex-col p-7";
   return (
     <section className="pb-8">
-      <div className="container-page grid gap-5 md:grid-cols-3">
+      <div className="container-page grid gap-5 md:grid-cols-2">
         <Reveal>
           <a href={`mailto:${site.email}`} className="block h-full">
             <SpotlightCard className={card}>
@@ -107,27 +102,6 @@ export function ContactOptions() {
           </a>
         </Reveal>
         <Reveal delay={0.06}>
-          <button onClick={openJessy} className="block h-full w-full text-left">
-            <SpotlightCard className={card}>
-              <span className="-ml-1 -mt-1 block">
-                <JessyRobot size={34} />
-              </span>
-              <h2 className="mt-5 text-xl font-semibold">Chat met Jessy</h2>
-              <p className="mt-2 text-sm text-muted">
-                Onze robot beantwoordt direct je vragen over diensten en
-                vacatures.
-              </p>
-              <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-medium text-orange">
-                Start de chat
-                <MessageCircle
-                  size={16}
-                  className="transition-transform duration-300 group-hover:-rotate-12"
-                />
-              </span>
-            </SpotlightCard>
-          </button>
-        </Reveal>
-        <Reveal delay={0.12}>
           <Link href="/vacatures" className="block h-full">
             <SpotlightCard className={card}>
               <Briefcase size={24} className="text-orange" />
@@ -154,7 +128,7 @@ export function ContactOptions() {
 
 export function Offices() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-14 md:py-20 lg:py-32">
       <div className="container-page">
         <Reveal>
           <p className="eyebrow">{"// Kantoren"}</p>
@@ -218,7 +192,7 @@ export function Offices() {
               href={site.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 text-text/85 hover:text-orange"
+              className="-my-2.5 flex items-center gap-1 py-2.5 text-text/85 hover:text-orange"
             >
               LinkedIn <ArrowUpRight size={14} />
             </a>
@@ -226,7 +200,7 @@ export function Offices() {
               href={site.instagram}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 text-text/85 hover:text-orange"
+              className="-my-2.5 flex items-center gap-1 py-2.5 text-text/85 hover:text-orange"
             >
               Instagram <ArrowUpRight size={14} />
             </a>

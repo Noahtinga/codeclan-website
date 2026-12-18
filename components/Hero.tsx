@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Magnetic } from "./ui";
 
 const CODE = [
@@ -170,17 +170,6 @@ export default function Hero() {
           <Terminal />
         </motion.div>
       </div>
-
-      <motion.a
-        href="#diensten"
-        style={{ opacity }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted md:flex"
-      >
-        scroll
-        <motion.span animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-          <ArrowDown size={16} />
-        </motion.span>
-      </motion.a>
     </section>
   );
 }

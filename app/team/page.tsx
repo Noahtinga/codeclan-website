@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TeamGrid from "@/components/TeamGrid";
 import { Reveal } from "@/components/ui";
-import { team } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "Team | Codeclan",
@@ -17,7 +16,7 @@ export default function TeamPage() {
     <>
       <Navbar />
       <main className="relative z-10">
-        <section className="pt-36 pb-12 md:pt-44">
+        <section className="pt-28 pb-12 md:pt-44">
           <div className="container-page">
             <Reveal>
               <p className="eyebrow">{"// Team"}</p>
@@ -27,24 +26,18 @@ export default function TeamPage() {
                 Dit is <span className="text-gradient">de clan.</span>
               </h1>
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-                {team.length} collega&apos;s, één clan. Developers, testers en de mensen die alles draaiende houden. En
-                ja, iedereen heeft een eigen robot.
-              </p>
-            </Reveal>
           </div>
         </section>
 
-        <section className="pb-24">
+        <section className="pb-16 lg:pb-24">
           <div className="container-page">
             <TeamGrid />
           </div>
         </section>
 
-        <section className="pb-28">
+        <section className="pb-16 lg:pb-28">
           <div className="container-page">
-            <div className="spotlight flex flex-col items-start justify-between gap-6 rounded-[2.5rem] p-8 md:flex-row md:items-center md:p-12">
+            <div className="spotlight flex flex-col items-start justify-between gap-6 rounded-[2rem] p-6 md:rounded-[2.5rem] md:flex-row md:items-center md:p-12">
               <div>
                 <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">
                   Hier ontbreekt <span className="text-gradient">nog een robot.</span>
