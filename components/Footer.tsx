@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import { Logo } from "./Navbar";
@@ -55,7 +56,12 @@ export default function Footer() {
         </div>
       </div>
       <div className="container-page flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line py-6 text-sm text-muted">
-        <span>© {new Date().getFullYear()} Codeclan</span>
+        <span>
+          © {new Date().getFullYear()} Codeclan ·{" "}
+          <Link href="/privacy" className="inline-block py-1 hover:text-orange">
+            Privacy
+          </Link>
+        </span>
         <span>join the clan, driven by passion</span>
       </div>
     </footer>

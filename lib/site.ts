@@ -9,6 +9,8 @@ export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
 export const site = {
   name: "Codeclan",
+  legalName: "Codeclan", // officiële naam uit het KvK-register, bv. "Codeclan B.V."
+  kvk: "", // KvK-nummer; verschijnt in de privacyverklaring zodra het is ingevuld
   email: "info@codeclan.nl",
   linkedin: "https://www.linkedin.com/company/codeclannl/",
   instagram: "https://www.instagram.com/codeclannl/",

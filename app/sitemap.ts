@@ -22,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/team", 0.7),
     ...cases.map((c) => page(`/clan-stories/${c.slug}`, 0.6)),
     page("/contact", 0.6),
+    page("/privacy", 0.2),
   ];
 }

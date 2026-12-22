@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 import { site } from "@/lib/site";
@@ -87,6 +88,13 @@ export default function Contact({ defaultSubject = subjects[0] }: { defaultSubje
                       {status === "bezig" ? "Bezig met versturen…" : "Verstuur"} <Send size={16} />
                     </button>
                   </Magnetic>
+                  <p className="w-full text-xs text-muted">
+                    Wat we met je gegevens doen, lees je in onze{" "}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-orange">
+                      privacyverklaring
+                    </Link>
+                    .
+                  </p>
                   {status === "fout" && (
                     <p role="alert" className="text-sm text-orange">
                       {fout}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Send, Upload, FileText, X } from "lucide-react";
@@ -141,7 +142,14 @@ export default function ApplyForm({ vacature }: { vacature: string }) {
             {fout}
           </p>
         ) : (
-          <p className="text-xs text-muted">Geen ingewikkelde procedure: we nemen contact op voor een kop koffie.</p>
+          <p className="text-xs text-muted">
+            Geen ingewikkelde procedure: we nemen contact op voor een kop koffie. Wat we met je gegevens en cv doen, lees je
+            in onze{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-orange">
+              privacyverklaring
+            </Link>
+            .
+          </p>
         )}
       </div>
     </form>
