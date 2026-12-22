@@ -119,29 +119,14 @@ export default function PrivacyPage() {
                 </ul>
               </Blok>
 
-              <Blok titel="Met wie delen we je gegevens?">
+              <Blok titel="Delen we je gegevens?">
                 <p>
-                  We verkopen je gegevens nooit en delen ze niet met andere partijen voor hun eigen doeleinden. Voor het
-                  draaien van de website en ons klant- en kandidatensysteem werken we met verwerkers, met wie we
-                  afspraken hebben over beveiliging en vertrouwelijkheid:
+                  Nee. We verkopen je gegevens nooit en delen ze niet met andere partijen. Alleen collega&apos;s die ze
+                  nodig hebben voor hun werk kunnen erbij, en ons systeem is beveiligd met tweestapsverificatie.
                 </p>
-                <ul>
-                  <li>
-                    <strong>Vercel:</strong> hosting van de website
-                  </li>
-                  <li>
-                    <strong>Supabase:</strong> opslag van ons klant- en kandidatensysteem, waar formulieren en cv&apos;s
-                    in terechtkomen
-                  </li>
-                  <li>
-                    <strong>Google Workspace:</strong> onze e-mail
-                  </li>
-                </ul>
                 <p>
-                  Sommige van deze partijen verwerken gegevens ook buiten de Europese Unie. Dat gebeurt alleen met
-                  passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data
-                  Privacy Framework. Alleen collega&apos;s die het nodig hebben voor hun werk kunnen bij je gegevens, en
-                  ons systeem is beveiligd met tweestapsverificatie.
+                  Voor de website, onze e-mail en ons systeem gebruiken we betrouwbare dienstverleners. Die verwerken je
+                  gegevens alleen in onze opdracht en mogen er zelf niets mee.
                 </p>
               </Blok>
 
