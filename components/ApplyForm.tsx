@@ -4,11 +4,22 @@ import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Send, Upload, FileText, X } from "lucide-react";
 import { Magnetic } from "./ui";
+import { spamval, useVersturen } from "./useVersturen";
 
 const cls =
-    "peer w-full rounded-2xl border border-line bg-ink/50 px-4 pb-2.5 pt-6 text-text outline-none transition-colors placeholder-transparent focus:border-orange";
+  "peer w-full rounded-2xl border border-line bg-ink/50 px-4 pb-2.5 pt-6 text-text outline-none transition-colors placeholder-transparent focus:border-orange";
 
-function Field({ label, name, type = "text", required = false }: { label: string; name: string; type?: string; required?: boolean }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  required = false,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
   return (
     <label className="relative block">
       <input name={name} type={type} placeholder={label} required={required} className={cls} />
@@ -20,14 +31,19 @@ function Field({ label, name, type = "text", required = false }: { label: string
   );
 }
 
-/** Sollicitatieformulier. ONTWERPVERSIE: verstuurt nog niets, koppeling met de CRM volgt. */
+/** Sollicitatieformulier: komt als kandidaat met cv in de CRM */
 export default function ApplyForm({ vacature }: { vacature: string }) {
   const [file, setFile] = useState<File | null>(null);
   const [drag, setDrag] = useState(false);
-  const [sent, setSent] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const { status, fout, onSubmit } = useVersturen("/api/sollicitatie", (data) => {
+    if (!file) return "Voeg je cv toe (pdf of Word).";
+    if (file.size > 4 * 1024 * 1024) return "Je cv is te groot (maximaal 4 MB).";
+    data.set("cv", file);
+    return null;
+  });
 
-  if (sent)
+  if (status === "verstuurd")
     return (
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -36,21 +52,15 @@ export default function ApplyForm({ vacature }: { vacature: string }) {
       >
         <p className="text-xl font-semibold">Bedankt voor je sollicitatie!</p>
         <p className="mt-2 text-muted">
-          Ontwerpversie: dit formulier wordt later gekoppeld aan de CRM. Dan nemen we binnen een paar werkdagen contact op
-          voor een kop koffie.
+          We hebben je gegevens en cv ontvangen. Binnen een paar werkdagen nemen we contact op voor een kop koffie.
         </p>
       </motion.div>
     );
 
   return (
-    <form
-      className="space-y-5"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+    <form className="space-y-5" onSubmit={onSubmit}>
       <input type="hidden" name="vacature" value={vacature} />
+      <input {...spamval} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Naam" name="naam" required />
         <Field label="Telefoon" name="telefoon" type="tel" required />
@@ -122,11 +132,17 @@ export default function ApplyForm({ vacature }: { vacature: string }) {
 
       <div className="flex flex-wrap items-center gap-4 pt-2">
         <Magnetic>
-          <button type="submit" className="btn-primary">
-            Verstuur sollicitatie <Send size={16} />
+          <button type="submit" disabled={status === "bezig"} className="btn-primary disabled:opacity-60">
+            {status === "bezig" ? "Bezig met versturen…" : "Verstuur sollicitatie"} <Send size={16} />
           </button>
         </Magnetic>
-        <p className="text-xs text-muted">Geen ingewikkelde procedure: we nemen contact op voor een kop koffie.</p>
+        {status === "fout" ? (
+          <p role="alert" className="text-sm text-orange">
+            {fout}
+          </p>
+        ) : (
+          <p className="text-xs text-muted">Geen ingewikkelde procedure: we nemen contact op voor een kop koffie.</p>
+        )}
       </div>
     </form>
   );

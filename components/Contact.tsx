@@ -4,12 +4,13 @@ import { useState } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 import { site } from "@/lib/site";
 import { Magnetic, Reveal } from "./ui";
+import { spamval, useVersturen } from "./useVersturen";
 
 const subjects = ["Software laten bouwen", "Team as a Service", "Detachering", "Consultancy", "Werken bij Codeclan"];
 
 export default function Contact({ defaultSubject = subjects[0] }: { defaultSubject?: string }) {
   const [subject, setSubject] = useState(defaultSubject);
-  const [sent, setSent] = useState(false);
+  const { status, fout, onSubmit } = useVersturen("/api/contact");
 
   return (
     <section id="contact" className="relative py-16 md:py-24 lg:py-36">
@@ -47,13 +48,9 @@ export default function Contact({ defaultSubject = subjects[0] }: { defaultSubje
               </div>
             </div>
 
-            <form
-              className="space-y-5"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-            >
+            <form className="space-y-5" onSubmit={onSubmit}>
+              <input type="hidden" name="onderwerp" value={subject} />
+              <input {...spamval} />
               <div>
                 <p className="mb-3 text-sm text-muted">Waar kunnen we je mee helpen?</p>
                 <div className="flex flex-wrap gap-2">
@@ -74,21 +71,29 @@ export default function Contact({ defaultSubject = subjects[0] }: { defaultSubje
                 </div>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Naam" name="naam" />
+                <Field label="Naam" name="naam" required />
                 <Field label="Bedrijf" name="bedrijf" />
               </div>
-              <Field label="E-mail" name="email" type="email" />
+              <Field label="E-mail" name="email" type="email" required />
               <Field label="Bericht" name="bericht" textarea />
-              <div className="flex items-center gap-4 pt-2">
-                <Magnetic>
-                  <button type="submit" className="btn-primary">
-                    Verstuur <Send size={16} />
-                  </button>
-                </Magnetic>
-                {sent && (
-                  <p className="text-sm text-teal">Ontwerpversie: dit formulier wordt later aan de CRM gekoppeld.</p>
-                )}
-              </div>
+              {status === "verstuurd" ? (
+                <p role="status" className="rounded-2xl border border-teal/40 bg-teal/10 p-5 text-teal">
+                  Bedankt! Je bericht is binnen. Je hoort binnen één werkdag van ons.
+                </p>
+              ) : (
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Magnetic>
+                    <button type="submit" disabled={status === "bezig"} className="btn-primary disabled:opacity-60">
+                      {status === "bezig" ? "Bezig met versturen…" : "Verstuur"} <Send size={16} />
+                    </button>
+                  </Magnetic>
+                  {status === "fout" && (
+                    <p role="alert" className="text-sm text-orange">
+                      {fout}
+                    </p>
+                  )}
+                </div>
+              )}
             </form>
           </div>
         </div>
@@ -102,23 +107,26 @@ function Field({
   name,
   type = "text",
   textarea = false,
+  required = false,
 }: {
   label: string;
   name: string;
   type?: string;
   textarea?: boolean;
+  required?: boolean;
 }) {
   const cls =
     "peer w-full rounded-2xl border border-line bg-ink/50 px-4 pb-2.5 pt-6 text-text outline-none transition-colors placeholder-transparent focus:border-orange";
   return (
     <label className="relative block">
       {textarea ? (
-        <textarea name={name} rows={4} placeholder={label} className={`${cls} resize-none`} />
+        <textarea name={name} rows={4} placeholder={label} required={required} className={`${cls} resize-none`} />
       ) : (
-        <input name={name} type={type} placeholder={label} className={cls} />
+        <input name={name} type={type} placeholder={label} required={required} className={cls} />
       )}
       <span className="pointer-events-none absolute left-4 top-2 text-xs text-muted transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-orange">
         {label}
+        {required && " *"}
       </span>
     </label>
   );
