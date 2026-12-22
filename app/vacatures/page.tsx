@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Careers from "@/components/Careers";
@@ -8,11 +9,12 @@ import { Reveal } from "@/components/ui";
 import { PhotoMarquee, VacatureHeroPhotos } from "@/components/Photos";
 import { photos } from "@/lib/photos";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Vacatures | Werken bij Codeclan",
   description:
     "Developer, tester of security-specialist? Bekijk de vacatures van Codeclan: vast in dienst, elke twee weken een Clanday en opdrachten door heel Nederland.",
-};
+  path: "/vacatures",
+});
 
 export default function VacaturesPage() {
   return (
@@ -32,8 +34,8 @@ export default function VacaturesPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-                  We zoeken developers, testers en security-specialisten met
-                  passie voor techniek. Solliciteren? Gewoon een kop koffie.
+                  We zoeken developers, testers en security-specialisten met passie voor techniek. Solliciteren? Gewoon
+                  een kop koffie.
                 </p>
               </Reveal>
             </div>
@@ -52,8 +54,7 @@ export default function VacaturesPage() {
             <Reveal>
               <p className="eyebrow">{"// Zo ziet de clan eruit"}</p>
               <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">
-                Collega&apos;s die je{" "}
-                <span className="text-gradient">ook buiten het werk ziet.</span>
+                Collega&apos;s die je <span className="text-gradient">ook buiten het werk ziet.</span>
               </h2>
             </Reveal>
           </div>
@@ -88,8 +89,7 @@ export default function VacaturesPage() {
                   Staat jouw rol er niet tussen?
                 </h2>
                 <p className="mt-5 max-w-md text-lg text-muted">
-                  Stuur een open sollicitatie. We zijn altijd benieuwd naar
-                  goede vakmensen.
+                  Stuur een open sollicitatie. We zijn altijd benieuwd naar goede vakmensen.
                 </p>
               </div>
               <ApplyForm vacature="Open sollicitatie" />

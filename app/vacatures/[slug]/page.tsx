@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbs, JsonLd, orgId, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const v = getVacature(slug);
   if (!v) return {};
-  return { title: `${v.title} | Vacatures Codeclan`, description: v.short };
+  return pageMeta({ title: `${v.title} | Vacatures Codeclan`, description: v.short, path: `/vacatures/${v.slug}` });
 }
 
 // Datum waarop de vacatures op de nieuwe site zijn gezet; bijwerken bij nieuwe vacatures
@@ -32,11 +33,26 @@ function jobPosting(v: Vacature) {
     title: v.title,
     description: [v.intro, ...v.tasks.map((t) => `• ${t}`), ...v.requirements.map((r) => `• ${r}`)].join("\n"),
     datePosted: DATE_POSTED,
-    employmentType: v.category === "Stage" ? "INTERN" : v.hours.includes("Part") ? ["FULL_TIME", "PART_TIME"] : "FULL_TIME",
-    hiringOrganization: { "@type": "Organization", name: site.name, sameAs: siteUrl, logo: `${siteUrl}/logos/codeclan-cirkel.png` },
+    employmentType:
+      v.category === "Stage" ? "INTERN" : v.hours.includes("Part") ? ["FULL_TIME", "PART_TIME"] : "FULL_TIME",
+    hiringOrganization: {
+      "@type": "Organization",
+      "@id": orgId,
+      name: site.name,
+      sameAs: siteUrl,
+      logo: `${siteUrl}/logos/codeclan-cirkel.png`,
+    },
+    directApply: true,
+    identifier: { "@type": "PropertyValue", name: site.name, value: v.slug },
     jobLocation: offices.map((o) => ({
       "@type": "Place",
-      address: { "@type": "PostalAddress", streetAddress: o.street, postalCode: o.zip, addressLocality: o.city, addressCountry: "NL" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: o.street,
+        postalCode: o.zip,
+        addressLocality: o.city,
+        addressCountry: "NL",
+      },
     })),
     url: `${siteUrl}/vacatures/${v.slug}`,
     ...(amounts.length === 2 && {
@@ -56,7 +72,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPosting(v)) }} />
+      <JsonLd
+        data={[
+          jobPosting(v),
+          breadcrumbs([
+            { name: "Vacatures", path: "/vacatures" },
+            { name: v.title, path: `/vacatures/${v.slug}` },
+          ]),
+        ]}
+      />
       <main className="relative z-10">
         <VacatureDetail v={v} />
       </main>

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}${path}`,
     priority,
     changeFrequency,
+    lastModified: new Date(),
   });
   return [
     page("", 1, "weekly"),

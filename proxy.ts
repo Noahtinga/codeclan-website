@@ -7,7 +7,15 @@ import { NextResponse, type NextRequest } from "next/server";
  *   De gebruikersnaam maakt niet uit.
  */
 export function proxy(request: NextRequest) {
-  if (process.env.NEXT_PUBLIC_SITE_LIVE === "true") return NextResponse.next();
+  if (process.env.NEXT_PUBLIC_SITE_LIVE === "true") {
+    // Live: het vercel.app-adres doorsturen naar codeclan.nl, zodat Google geen dubbele site ziet
+    const host = request.headers.get("host") ?? "";
+    if (host.endsWith(".vercel.app")) {
+      const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://codeclan.nl").replace(/\/$/, "");
+      return NextResponse.redirect(`${site}${request.nextUrl.pathname}${request.nextUrl.search}`, 308);
+    }
+    return NextResponse.next();
+  }
 
   const password = process.env.PREVIEW_PASSWORD;
   if (password) {
@@ -20,7 +28,10 @@ export function proxy(request: NextRequest) {
     if (given !== password) {
       return new NextResponse("Deze preview van codeclan.nl is beveiligd.", {
         status: 401,
-        headers: { "WWW-Authenticate": 'Basic realm="Codeclan preview", charset="UTF-8"', "X-Robots-Tag": "noindex, nofollow" },
+        headers: {
+          "WWW-Authenticate": 'Basic realm="Codeclan preview", charset="UTF-8"',
+          "X-Robots-Tag": "noindex, nofollow",
+        },
       });
     }
   }

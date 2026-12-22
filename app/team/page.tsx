@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -6,10 +7,11 @@ import Footer from "@/components/Footer";
 import TeamGrid from "@/components/TeamGrid";
 import { Reveal } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Team | Codeclan",
   description: "Maak kennis met de clan: de developers, testers en het management van Codeclan, als Codeclan-robotjes.",
-};
+  path: "/team",
+});
 
 export default function TeamPage() {
   return (
