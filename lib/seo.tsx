@@ -43,6 +43,8 @@ export const siteGraph = {
       "@type": "Organization",
       "@id": orgId,
       name: site.name,
+      legalName: site.legalName,
+      identifier: { "@type": "PropertyValue", propertyID: "KvK", value: site.kvk },
       url: siteUrl,
       logo: `${siteUrl}/logos/codeclan-cirkel.png`,
       image: `${siteUrl}/opengraph-image`,
