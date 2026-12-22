@@ -39,7 +39,7 @@ export const team: Member[] = [
   { name: "Stefan", role: "Software Engineer", group: "Development", hair: "kaal", hairColor: "bruin", beard: "stoppel" },
   { name: "Obe", role: "Software Engineer", group: "Development", hair: "kort", hairColor: "bruin", beard: "geen" },
   { name: "Sander", role: "Software Engineer", group: "Development", hair: "kort", hairColor: "bruin", beard: "stoppel" },
-  { name: "Rik", role: "Software Engineer", group: "Development", hair: "halflang", hairColor: "blond", beard: "geen" },
+  { name: "Rik", role: "Software Engineer", group: "Development", hair: "halflang", hairColor: "blond", beard: "sik" },
   { name: "Rick", role: "Software Engineer", group: "Development", hair: "kort", hairColor: "donkerblond", beard: "sik" },
   { name: "Thijs", role: "Software Engineer", group: "Development", hair: "kort", hairColor: "donkerblond", beard: "kort" },
   { name: "Kelvin", role: "Software Engineer", group: "Development", hair: "opgeschoren", hairColor: "donkerbruin", beard: "kort" },
