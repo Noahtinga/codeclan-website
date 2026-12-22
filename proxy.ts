@@ -10,7 +10,8 @@ export function proxy(request: NextRequest) {
   if (process.env.NEXT_PUBLIC_SITE_LIVE === "true") {
     // Live: het vercel.app-adres doorsturen naar codeclan.nl, zodat Google geen dubbele site ziet
     const host = request.headers.get("host") ?? "";
-    if (host.endsWith(".vercel.app")) {
+    // en www.codeclan.nl naar codeclan.nl: één adres voor Google
+    if (host.endsWith(".vercel.app") || host.startsWith("www.")) {
       const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://codeclan.nl").replace(/\/$/, "");
       return NextResponse.redirect(`${site}${request.nextUrl.pathname}${request.nextUrl.search}`, 308);
     }
